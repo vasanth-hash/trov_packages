@@ -1,0 +1,1 @@
+cmd_/data/trov_ws/src/CH341SER/Module.symvers := sed 's/\.ko$$/\.o/' /data/trov_ws/src/CH341SER/modules.order | scripts/mod/modpost -m   -o /data/trov_ws/src/CH341SER/Module.symvers -e -i Module.symvers   -T -

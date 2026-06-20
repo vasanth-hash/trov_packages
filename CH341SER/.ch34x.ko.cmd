@@ -1,0 +1,1 @@
+cmd_/data/trov_ws/src/CH341SER/ch34x.ko := ld -r -EL  -maarch64elf -z noexecstack --build-id=sha1  -T scripts/module.lds -o /data/trov_ws/src/CH341SER/ch34x.ko /data/trov_ws/src/CH341SER/ch34x.o /data/trov_ws/src/CH341SER/ch34x.mod.o;  true
