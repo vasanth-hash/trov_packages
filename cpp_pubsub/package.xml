@@ -22,5 +22,6 @@
     <depend>autoware_control_msgs</depend>
     <depend>autoware_vehicle_msgs</depend>
     <depend>tf2</depend>
+    <depend>visualization_msgs</depend>
   </export>
 </package>

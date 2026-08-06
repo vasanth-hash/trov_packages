@@ -41,7 +41,8 @@ find_package(autoware_control_msgs REQUIRED)
 find_package(autoware_vehicle_msgs REQUIRED)
 find_package(tf2_ros REQUIRED)
 find_package(tf2_geometry_msgs REQUIRED)
-
+find_package(sensor_msgs REQUIRED)
+find_package(visualization_msgs REQUIRED)
 
 add_executable(drive src/trov_drive_bridge.cpp)
 ament_target_dependencies(drive 
@@ -51,6 +52,9 @@ ament_target_dependencies(drive
   geometry_msgs 
   nav_msgs
   tf2
+  tf2_ros
+  sensor_msgs
+  visualization_msgs
   )
 install(TARGETS
  drive
@@ -63,8 +67,11 @@ ament_target_dependencies(drive_outdoor
   mavros_msgs 
   geometry_msgs 
   nav_msgs
+  visualization_msgs
   tf2
+  tf2_ros
   )
+
 install(TARGETS
  drive_outdoor
  DESTINATION lib/${PROJECT_NAME})
@@ -78,19 +85,29 @@ install(TARGETS
  trov_teleop
  DESTINATION lib/${PROJECT_NAME})
 
-add_executable(trov_autoware_bridge src/trov_autoware_bridge.cpp)
-ament_target_dependencies(trov_autoware_bridge 
+add_executable(line_follower_bridge src/line_follower_bridge.cpp)
+ament_target_dependencies(line_follower_bridge 
   rclcpp 
   geometry_msgs
   mavros_msgs
-  nav_msgs
-  tf2_ros
-  tf2_geometry_msgs
-  autoware_control_msgs
-  autoware_vehicle_msgs
   )
 install(TARGETS
- trov_autoware_bridge
+ line_follower_bridge
  DESTINATION lib/${PROJECT_NAME})
+
+# add_executable(trov_autoware_bridge src/trov_autoware_bridge.cpp)
+# ament_target_dependencies(trov_autoware_bridge 
+#   rclcpp 
+#   geometry_msgs
+#   mavros_msgs
+#   nav_msgs
+#   tf2_ros
+#   tf2_geometry_msgs
+#   autoware_control_msgs
+#   autoware_vehicle_msgs
+#   )
+# install(TARGETS
+#  trov_autoware_bridge
+#  DESTINATION lib/${PROJECT_NAME})
 
 ament_package()

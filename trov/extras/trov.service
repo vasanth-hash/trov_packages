@@ -11,11 +11,16 @@ Requires=dev-ttyUSB0.device
 After=dev-ttyACM0.device
 Requires=dev-ttyACM0.device
 
+# Never run indoor + outdoor at once - starting otudoor stops this, and vice versa
+Conflicts=trov_outdoor.service
+
 [Service]
 Type=simple
 User=nvidia
 Group=nvidia
-
+Environment="PULSE_SERVER=unix:/run/user/1000/pulse/native"
+Environment="XDG_RUNTIME_DIR=/run/user/1000"
+ExecStartPre=/bin/bash -c 'echo indoor > /home/nvidia/.trov_environment'
 ExecStart=/bin/bash /home/nvidia/trov_launch_files.sh
 
 # Auto-start on boot — will wait for hardware above before starting

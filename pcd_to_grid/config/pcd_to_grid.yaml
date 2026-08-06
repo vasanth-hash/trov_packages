@@ -1,0 +1,39 @@
+pcd_to_grid:
+  ros__parameters:
+    # ── Input / output ──────────────────────────────────────────────────────
+    pcd_path: "/data/trov_ws/pcd_maps/map_outdoor.pcd"
+    output_dir: "/data/trov_ws/pcd_maps/grid_maps/"        # "" = write next to the .pcd (…/pcd_maps/)
+    map_name: ""          # "" = use the .pcd filename stem (=> map_outdoor.pgm/.yaml)
+
+    # ── Grid geometry ───────────────────────────────────────────────────────
+    resolution: 0.10      # metres per cell
+    padding_cells: 2      # blank border cells around the map
+    frame_id: "map"       # must match lidar_localization_ros2 global_frame_id
+
+    # ── Height band (THE knob to tune) ──────────────────────────────────────
+    # First run prints the cloud's real Z range in the log — set these inside it.
+    # If remove_ground is FALSE: absolute Z in the map frame (z=0 = SLAM start).
+    # If remove_ground is TRUE:  height ABOVE the detected ground plane.
+    z_min: 0.2            # drop everything below this
+    z_max: 1.2            # drop everything above this (canopy / tall background)
+
+    # ── Ground removal (slope-aware; off by default) ────────────────────────
+    # Fits the dominant near-horizontal plane (the ground) and measures z_min/z_max
+    # relative to it, so the band follows a sloped surface instead of a flat line.
+    # Enable this only if a flat band smears sloped ground into obstacles.
+    remove_ground: false
+    ground_distance_thresh: 0.15   # points within this of the plane = ground [m]
+    ground_max_angle_deg: 15.0     # max tilt still accepted as "ground" [deg]
+
+    # ── Occupancy ───────────────────────────────────────────────────────────
+    min_points_per_cell: 1   # a cell needs >= this many points to be "occupied"
+    unknown_value: 0         # empty cells: 0 = free (planner can drive), -1 = unknown
+
+    # ── map_server thresholds (leave as defaults) ───────────────────────────
+    occupied_thresh: 0.65
+    free_thresh: 0.196
+
+    # ── Runtime ─────────────────────────────────────────────────────────────
+    map_topic: "/outdoor_map"   # NOT /map — that name is taken by the localizer's PointCloud2
+    publish_grid: true
+    convert_on_startup: true
